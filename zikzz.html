@@ -7,13 +7,20 @@
 </head>
 <body>
 
-<header>
+<header id="navbar">
+  <div class="nav-container">
     <h1>SMK RPL Developer</h1>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      ☰
+    </div>
+
+    <nav id="nav-menu">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#" onclick="openModal()">Contact</a>
     </nav>
+  </div>
 </header>
 
 <section class="hero">
@@ -37,5 +44,14 @@
     <p>© R zikzz</p>
 </footer>
 
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Contact Us</h2>
+    <p>Email: rpldeveloper@email.com</p>
+    <p>WhatsApp: 0819-1066-7318</p>
+  </div>
+</div>
+<script src="script.js"></script>
 </body>
 </html>

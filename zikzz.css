@@ -1,6 +1,10 @@
+* {
+    box-sizing: border-box;
+}
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 header {
@@ -35,11 +39,12 @@ nav a {
 .content {
     display: flex;
     gap: 20px;
-    padding: 30px;
+    padding: 20px;
+    flex-wrap: wrap;
 }
 
 article {
-    flex: 1;
+    flex: 1 1 300px;
     background: #eaeaea;
     padding: 20px;
     border-radius: 5px;
@@ -59,4 +64,96 @@ footer {
     color: white;
     text-decoration: none;
     border-radius: 5px;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+.hamburger {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #3498db;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    padding: 10px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 30px 15px;
+  }
+
+  /* CONTENT */
+  .content {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  article {
+    width: 100%;
+  }
+
+  /* BUTTON */
+  .btn-belajar {
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
+.scrolled {
+  background: #2c3e50;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  margin: 15% auto;
+  width: 300px;
+  text-align: center;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
 }
